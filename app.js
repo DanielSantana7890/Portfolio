@@ -28,7 +28,7 @@ const intro=$('#intro'),startBtn=$('#startBtn'),skipBtn=$('#skipIntroBtn');
 const introControls=[...intro.querySelectorAll('button, a[href]')];
 document.body.classList.add('intro-open');
 function closeIntro(destination){if(intro.classList.contains('dismissed'))return;intro.classList.add('dismissed');intro.setAttribute('aria-hidden','true');document.body.classList.remove('intro-open');introControls.forEach(control=>control.setAttribute('tabindex','-1'));if(destination)$(destination)?.scrollIntoView({behavior:'smooth'});else window.scrollTo({top:0,behavior:'instant'});$('#main')?.focus({preventScroll:true})}
-startBtn.addEventListener('click',()=>{window.location.href='experiencia.html';});
+startBtn.addEventListener('click',()=>{window.location.href='https://valesmart.vercel.app/';});
 skipBtn.addEventListener('click',()=>closeIntro());
 intro.addEventListener('keydown',ev=>{if(intro.classList.contains('dismissed'))return;if(ev.key==='Escape'){ev.preventDefault();closeIntro()}if(ev.key==='Tab'){const first=introControls[0],last=introControls[introControls.length-1];if(ev.shiftKey&&document.activeElement===first){ev.preventDefault();last.focus()}else if(!ev.shiftKey&&document.activeElement===last){ev.preventDefault();first.focus()}}});
 startBtn.focus({preventScroll:true});
